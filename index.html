@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零基础英语学习 - English for Beginners</title>
+<meta property="og:title" content="零基础英语学习 - English for Beginners">
+<meta property="og:description" content="每天进步一点点，零基础也能学好英语">
+<meta property="og:type" content="website">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="x5-orientation" content="portrait">
+<meta name="x5-fullscreen" content="true">
+<meta name="x5-page-mode" content="app">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fef9f0;--card:#fff;--p:#ff6b6b;--s:#4ecdc4;--a:#ffe66d;--t:#2d3436;--tl:#636e72;--sh:0 4px 15px rgba(0,0,0,.08);--r:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--t);min-height:100vh;line-height:1.6}
+header{background:linear-gradient(135deg,#ff6b6b,#ee5a24);color:#fff;padding:18px 24px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(255,107,107,.3)}
+header h1{font-size:1.5rem;font-weight:700;letter-spacing:1px}
+header p{font-size:.8rem;opacity:.9;margin-top:2px}
+.pw{background:#fff;margin:12px 20px;border-radius:var(--r);padding:14px 18px;box-shadow:var(--sh)}
+.pw .label{font-size:.8rem;color:var(--tl);margin-bottom:4px}
+.pbo{background:#e9ecef;border-radius:10px;height:10px;overflow:hidden}
+.pbi{height:100%;background:linear-gradient(90deg,#4ecdc4,#44bd32);border-radius:10px;transition:width .5s ease}
+.pw .stats{display:flex;justify-content:space-between;margin-top:6px;font-size:.75rem;color:var(--tl)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px;margin-bottom:10px}
+.tb{padding:6px 14px;border:2px solid #dfe6e9;border-radius:20px;background:#fff;cursor:pointer;font-size:.8rem;font-weight:500;color:var(--tl);transition:all .25s;white-space:nowrap}
+.tb:hover{border-color:var(--s);color:var(--s)}
+.tb.active{background:var(--s);color:#fff;border-color:var(--s)}
+.tb.cp{border-color:#a29bfe}
+.tb.cp.active{background:#6c5ce7;color:#fff;border-color:#6c5ce7}
+.tb.custom{background:#f0edff;border-color:#c4b5fd;color:#6c5ce7}
+.tb.custom.active{background:#6c5ce7;color:#fff;border-color:#6c5ce7}
+.tb.upload{border-style:dashed;border-color:#c4b5fd;color:#6c5ce7}
+.tb.upload:hover{border-color:#6c5ce7;background:#f8f6ff}
+.tb .cdel{margin-left:6px;font-size:.9rem;cursor:pointer;opacity:.6;transition:opacity .2s}
+.tb .cdel:hover{opacity:1}
+.tab-sep{width:100%;height:1px;background:#dfe6e9;margin:2px 0}
+.ms{display:flex;gap:0;margin:0 20px 12px;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.mb{flex:1;padding:10px 6px;border:none;background:#fff;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--tl);transition:all .25s}
+.mb.active{background:var(--p);color:#fff}
+.fa{display:flex;flex-direction:column;align-items:center;padding:0 20px}
+.fc{width:100%;max-width:400px;min-height:200px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:relative;margin-bottom:14px}
+.fc:hover{box-shadow:0 6px 25px rgba(0,0,0,.12)}
+.fc .we{font-size:2.2rem;font-weight:700;color:var(--p)}
+.fc .wz{font-size:1.3rem;color:var(--tl);margin-top:6px}
+.fc .wp{font-size:.9rem;color:var(--s);margin-top:4px;font-style:italic}
+.fc .hint{position:absolute;bottom:10px;font-size:.7rem;color:#b2bec3}
+.fc .spk{position:absolute;top:10px;right:10px;background:var(--s);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;transition:transform .2s}
+.fc .spk:hover{transform:scale(1.1)}
+.nb{display:flex;gap:10px;align-items:center}
+.nv{width:44px;height:44px;border-radius:50%;border:2px solid #dfe6e9;background:#fff;cursor:pointer;font-size:1.1rem;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.nv:hover{border-color:var(--p);color:var(--p)}
+.wct{font-size:.85rem;color:var(--tl);min-width:55px;text-align:center}
+.mkb{display:flex;gap:8px;margin-top:10px}
+.mk{padding:8px 18px;border-radius:20px;border:none;cursor:pointer;font-size:.8rem;font-weight:600;transition:all .2s}
+.mk-k{background:#d4edda;color:#155724}.mk-k:hover{background:#c3e6cb}
+.mk-r{background:#fff3cd;color:#856404}.mk-r:hover{background:#ffeaa7}
+.qa,.sa,.ea,.vl{padding:0 20px;max-width:500px;margin:0 auto;display:none}
+.qq{background:#fff;border-radius:var(--r);padding:26px 20px;box-shadow:var(--sh);text-align:center;margin-bottom:14px}
+.qq .qz{font-size:1.4rem;font-weight:700;color:var(--t)}
+.qq .qh{font-size:.75rem;color:var(--tl);margin-top:4px}
+.qo{display:grid;gap:8px}
+.qop{padding:12px 18px;border:2px solid #dfe6e9;border-radius:12px;background:#fff;cursor:pointer;font-size:1.05rem;font-weight:500;transition:all .2s;text-align:center}
+.qop:hover{border-color:var(--s);background:#f0fdf9}
+.qop.correct{background:#d4edda;border-color:#28a745;color:#155724;animation:pulse .4s}
+.qop.wrong{background:#f8d7da;border-color:#dc3545;color:#721c24;animation:shake .4s}.qspk{display:inline-block;margin-right:6px;cursor:pointer;font-size:.85rem;opacity:.7;transition:opacity .2s;vertical-align:middle}.qspk:hover{opacity:1}
+.qr{text-align:center;margin-top:12px;font-size:1rem;font-weight:600;min-height:24px}
+.sc{background:#fff;border-radius:var(--r);padding:30px 24px;box-shadow:var(--sh);text-align:center;margin-bottom:14px}
+.sc .sz{font-size:2rem;font-weight:700;color:var(--t)}
+.sc .sp{font-size:.85rem;color:var(--s);margin-top:4px;font-style:italic}
+.sc .sh{font-size:.75rem;color:var(--tl);margin-top:8px}
+.siw{display:flex;gap:8px;margin-top:16px}
+.si{flex:1;padding:12px 16px;border:2px solid #dfe6e9;border-radius:12px;font-size:1.2rem;outline:none}
+.si:focus{border-color:var(--s)}
+.ss{padding:12px 20px;background:var(--p);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer}
+.ss:hover{background:#ee5a24}
+.sfb{text-align:center;margin-top:10px;min-height:24px;font-weight:600;font-size:1rem}
+.sps{display:flex;justify-content:center;gap:20px;margin-bottom:12px;font-size:.9rem;font-weight:600}
+.cc{color:#28a745}.wc{color:#dc3545}.rc{color:var(--tl)}
+.esu{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--sh);text-align:center}
+.esu h3{font-size:1.2rem;margin-bottom:4px}
+.esu p{font-size:.8rem;color:var(--tl);margin-bottom:14px}
+.ecs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.ec{padding:6px 12px;border:2px solid #dfe6e9;border-radius:16px;background:#fff;cursor:pointer;font-size:.78rem;transition:all .2s}
+.ec.sel{background:#6c5ce7;color:#fff;border-color:#6c5ce7}
+.esb{padding:12px 30px;background:var(--p);color:#fff;border:none;border-radius:20px;font-size:1rem;font-weight:600;cursor:pointer}
+.eac{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--sh);text-align:center}
+.eac .epg{font-size:.8rem;color:var(--tl);margin-bottom:10px}
+.eac .eqz{font-size:1.5rem;font-weight:700}
+.eac .ei{width:100%;padding:10px 14px;border:2px solid #dfe6e9;border-radius:10px;font-size:1.2rem;margin-top:12px;outline:none;text-align:center}
+.eac .ei:focus{border-color:var(--s)}
+.eac .ecb{margin-top:10px;padding:10px 24px;background:var(--s);color:#fff;border:none;border-radius:12px;font-size:.95rem;font-weight:600;cursor:pointer}
+.eac .efb{margin-top:8px;font-weight:600;min-height:22px}
+.ere{background:#fff;border-radius:var(--r);padding:30px 24px;box-shadow:var(--sh);text-align:center}
+.ere h2{font-size:2rem;margin-bottom:8px}
+.ere .esc{font-size:3rem;font-weight:700;color:var(--p)}
+.ere .ed{font-size:.85rem;color:var(--tl);margin:8px 0 16px}
+.ere .ww{text-align:left;margin-bottom:16px}
+.wwi{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f1f1;font-size:.85rem}
+.erb{padding:10px 24px;background:var(--p);color:#fff;border:none;border-radius:20px;font-size:.95rem;font-weight:600;cursor:pointer}
+.vi{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:6px;box-shadow:0 1px 3px rgba(0,0,0,.04);cursor:pointer}
+.vi .en{font-weight:600;color:var(--p);font-size:1rem}
+.vi .zh{color:var(--tl);font-size:.85rem}
+.vi .si2{font-size:1rem}
+footer{text-align:center;padding:20px;color:#b2bec3;font-size:.75rem}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#2d3436;color:#fff;padding:10px 22px;border-radius:30px;font-size:.85rem;font-weight:600;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.up-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;justify-content:center;align-items:center;padding:20px}
+.up-overlay.show{display:flex}
+.up-modal{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.2);width:100%;max-width:400px;padding:20px 22px;animation:upFadeIn .25s ease}
+@keyframes upFadeIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.up-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.up-head .up-title{font-size:.95rem;font-weight:700;color:var(--t)}
+.up-field{margin-bottom:10px}
+.up-field label{font-size:.75rem;color:var(--tl);display:block;margin-bottom:4px}
+.up-field input[type=text]{width:100%;padding:8px 12px;border:2px solid #e9ecef;border-radius:10px;font-size:.82rem;outline:none;transition:border-color .2s}
+.up-field input[type=text]:focus{border-color:var(--s)}
+.up-filerow{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
+.up-filewrap{flex:1;position:relative;display:flex;align-items:center;border:2px dashed #dfe6e9;border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .2s;background:#fafbfc;min-height:40px}
+.up-filewrap:hover{border-color:var(--s)}
+.up-filewrap input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.up-filewrap .up-filetext{font-size:.78rem;color:#b2bec3;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.up-filewrap.has-file{border-color:var(--s);border-style:solid;background:#f0fdf9}
+.up-filewrap.has-file .up-filetext{color:var(--t)}
+.up-submit{padding:10px 20px;background:var(--p);color:#fff;border:none;border-radius:10px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+.up-submit:hover{background:#ee5a24;transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,107,107,.35)}
+.up-close{background:none;border:none;font-size:1.2rem;cursor:pointer;color:#b2bec3;padding:2px 4px;transition:color .2s;line-height:1}
+.up-close:hover{color:var(--t)}
+.up-fmt{font-size:.7rem;color:#b2bec3}
+.up-msg{font-size:.76rem;margin-top:10px;min-height:20px}
+.up-msg.ok{color:#28a745}
+.up-msg.err{color:#dc3545}
+@media(max-width:480px){.fc .we{font-size:1.8rem}.fc{min-height:170px}.sc .sz{font-size:1.5rem}}
+body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:none}
+html{touch-action:manipulation;-webkit-touch-callout:none}
+</style>
+</head>
+<body>
+<header><h1>📚 零基础英语学习</h1><p>每天进步一点点</p></header>
+<div class="pw"><div class="label">📊 学习进度</div><div class="pbo"><div class="pbi" id="progressBar" style="width:0%"></div></div><div class="stats"><span id="statLearned">已掌握: 0</span><span id="statTotal">总词汇: 0</span><span id="statPercent">0%</span></div></div>
+<div class="tabs" id="categoryTabs"></div>
+<div class="ms"><button class="mb active" data-mode="flashcard">🃏 闪卡</button><button class="mb" data-mode="quiz">✅ 选择题</button><button class="mb" data-mode="spell">✍️ 拼写</button><button class="mb" data-mode="exam">📝 测验</button><button class="mb" data-mode="list">📋 词表</button></div>
+<div class="fa" id="flashcardArea">
+  <div class="fc" id="flashcard" onclick="flipCard()">
+    <div class="we" id="fcEn"></div><div class="wz" id="fcZh" style="display:none"></div><div class="wp" id="fcPron" style="display:none"></div>
+    <div class="hint">点击翻转 · 空格键翻转</div><button class="spk" onclick="event.stopPropagation();speakWord()">🔊</button>
+  </div>
+  <div class="nb"><button class="nv" onclick="prevCard()">◀</button><span class="wct" id="fcCounter"></span><button class="nv" onclick="nextCard()">▶</button></div>
+  <div class="mkb"><button class="mk mk-k" onclick="markWord('know')">👍 已掌握</button><button class="mk mk-r" onclick="markWord('review')">🔄 待复习</button></div>
+</div>
+<div class="qa" id="quizArea"><div class="qq"><div class="qz" id="qzText"></div><div class="qh" id="qzHint"></div></div><div class="qo" id="qzOptions"></div><div class="qr" id="qzResult"></div></div>
+<div class="sa" id="spellArea"><div class="sps"><span class="cc">✅ <span id="spCorrect">0</span></span><span class="wc">❌ <span id="spWrong">0</span></span><span class="rc">⏳ <span id="spRemain">0</span></span></div><div class="sc"><div class="sz" id="spZh"></div><div class="sp" id="spPron"></div><div class="sh">请输入对应的英文单词</div></div><div class="siw"><input class="si" id="spellInput" placeholder="输入英文..."><button class="ss" onclick="checkSpell()">确认</button></div><div class="sfb" id="spFeedback"></div></div>
+<div class="ea" id="examArea"><div class="esu" id="examSetup"><h3>📝 综合测验</h3><p>选择要测试的分类</p><div class="ecs" id="examCatSelect"></div><button class="esb" onclick="startExam()">开始测验</button></div><div class="eac" id="examActive" style="display:none"><div class="epg" id="examProgress"></div><div class="eqz" id="examQz"></div><input class="ei" id="examInput" placeholder="输入英文单词..."><button class="ecb" onclick="checkExam()">确认</button><div class="efb" id="examFeedback"></div></div><div class="ere" id="examResult" style="display:none"></div></div>
+<div class="vl" id="vocabList"></div>
+<footer>💪 坚持就是胜利</footer>
+<div class="toast" id="toast"></div>
+<script>
+var categories={greetings:{name:"👋 问候语",group:"life",words:[{en:"Hello",zh:"你好",pron:"hə-LOH"},{en:"Hi",zh:"嗨",pron:"hai"},{en:"Good morning",zh:"早上好",pron:"gud MOR-ning"},{en:"Good afternoon",zh:"下午好",pron:"gud af-ter-NOON"},{en:"Good evening",zh:"晚上好",pron:"gud EEV-ning"},{en:"Goodbye",zh:"再见",pron:"gud-BAI"},{en:"Bye",zh:"拜拜",pron:"bai"},{en:"See you",zh:"回头见",pron:"see yoo"},{en:"How are you?",zh:"你好吗？",pron:"how ar yoo"},{en:"I'm fine",zh:"我很好",pron:"aim fain"},{en:"Thank you",zh:"谢谢",pron:"thank yoo"},{en:"You're welcome",zh:"不客气",pron:"yor WEL-kum"},{en:"Sorry",zh:"对不起",pron:"SOR-ee"},{en:"Excuse me",zh:"打扰一下",pron:"eks-KYOOZ mee"},{en:"Nice to meet you",zh:"很高兴认识你",pron:"nais too meet yoo"}]},numbers:{name:"🔢 数字",group:"life",words:[{en:"One",zh:"一",pron:"wun"},{en:"Two",zh:"二",pron:"too"},{en:"Three",zh:"三",pron:"three"},{en:"Four",zh:"四",pron:"for"},{en:"Five",zh:"五",pron:"faiv"},{en:"Six",zh:"六",pron:"siks"},{en:"Seven",zh:"七",pron:"SEV-en"},{en:"Eight",zh:"八",pron:"ayt"},{en:"Nine",zh:"九",pron:"nain"},{en:"Ten",zh:"十",pron:"ten"},{en:"Eleven",zh:"十一",pron:"ee-LEV-en"},{en:"Twelve",zh:"十二",pron:"twelv"},{en:"Twenty",zh:"二十",pron:"TWEN-tee"},{en:"Thirty",zh:"三十",pron:"THUR-tee"},{en:"Hundred",zh:"一百",pron:"HUN-dred"}]},colors:{name:"🎨 颜色",group:"life",words:[{en:"Red",zh:"红色",pron:"red"},{en:"Blue",zh:"蓝色",pron:"bloo"},{en:"Green",zh:"绿色",pron:"green"},{en:"Yellow",zh:"黄色",pron:"YEL-oh"},{en:"Black",zh:"黑色",pron:"blak"},{en:"White",zh:"白色",pron:"wait"},{en:"Orange",zh:"橙色",pron:"OR-inj"},{en:"Purple",zh:"紫色",pron:"PUR-pul"},{en:"Pink",zh:"粉色",pron:"pink"},{en:"Brown",zh:"棕色",pron:"braun"},{en:"Gray",zh:"灰色",pron:"gray"},{en:"Gold",zh:"金色",pron:"gold"}]},food:{name:"🍔 食物",group:"life",words:[{en:"Apple",zh:"苹果",pron:"AP-ul"},{en:"Banana",zh:"香蕉",pron:"buh-NAN-uh"},{en:"Rice",zh:"米饭",pron:"rais"},{en:"Noodles",zh:"面条",pron:"NOO-dulz"},{en:"Bread",zh:"面包",pron:"bred"},{en:"Egg",zh:"鸡蛋",pron:"eg"},{en:"Milk",zh:"牛奶",pron:"milk"},{en:"Water",zh:"水",pron:"WAW-ter"},{en:"Chicken",zh:"鸡肉",pron:"CHIK-en"},{en:"Fish",zh:"鱼",pron:"fish"},{en:"Vegetable",zh:"蔬菜",pron:"VEJ-tuh-bul"},{en:"Fruit",zh:"水果",pron:"froot"},{en:"Cake",zh:"蛋糕",pron:"kayk"},{en:"Coffee",zh:"咖啡",pron:"KOF-ee"},{en:"Tea",zh:"茶",pron:"tee"}]},animals:{name:"🐱 动物",group:"life",words:[{en:"Cat",zh:"猫",pron:"kat"},{en:"Dog",zh:"狗",pron:"dog"},{en:"Bird",zh:"鸟",pron:"burd"},{en:"Rabbit",zh:"兔子",pron:"RAB-it"},{en:"Pig",zh:"猪",pron:"pig"},{en:"Cow",zh:"牛",pron:"kau"},{en:"Horse",zh:"马",pron:"hors"},{en:"Sheep",zh:"羊",pron:"sheep"},{en:"Elephant",zh:"大象",pron:"EL-uh-funt"},{en:"Monkey",zh:"猴子",pron:"MUNG-kee"},{en:"Tiger",zh:"老虎",pron:"TAI-ger"},{en:"Lion",zh:"狮子",pron:"LAI-un"}]},family:{name:"👨‍👩‍👧 家庭",group:"life",words:[{en:"Mother",zh:"妈妈",pron:"MUTH-er"},{en:"Father",zh:"爸爸",pron:"FAH-ther"},{en:"Sister",zh:"姐妹",pron:"SIS-ter"},{en:"Brother",zh:"兄弟",pron:"BRUTH-er"},{en:"Baby",zh:"宝宝",pron:"BAY-bee"},{en:"Grandmother",zh:"奶奶/外婆",pron:"GRAND-muth-er"},{en:"Grandfather",zh:"爷爷/外公",pron:"GRAND-fah-ther"},{en:"Friend",zh:"朋友",pron:"frend"},{en:"Family",zh:"家庭",pron:"FAM-uh-lee"},{en:"Son",zh:"儿子",pron:"sun"},{en:"Daughter",zh:"女儿",pron:"DAW-ter"},{en:"Husband",zh:"丈夫",pron:"HUZ-bund"},{en:"Wife",zh:"妻子",pron:"waif"}]},body:{name:"🦵 身体部位",group:"life",words:[{en:"Head",zh:"头",pron:"hed"},{en:"Eye",zh:"眼睛",pron:"ai"},{en:"Ear",zh:"耳朵",pron:"eer"},{en:"Nose",zh:"鼻子",pron:"nohz"},{en:"Mouth",zh:"嘴巴",pron:"mouth"},{en:"Hand",zh:"手",pron:"hand"},{en:"Foot",zh:"脚",pron:"fut"},{en:"Arm",zh:"手臂",pron:"arm"},{en:"Leg",zh:"腿",pron:"leg"},{en:"Finger",zh:"手指",pron:"FING-er"}]},daily:{name:"🏠 日常用品",group:"life",words:[{en:"Table",zh:"桌子",pron:"TAY-bul"},{en:"Chair",zh:"椅子",pron:"chair"},{en:"Door",zh:"门",pron:"dor"},{en:"Window",zh:"窗户",pron:"WIN-doh"},{en:"Book",zh:"书",pron:"buk"},{en:"Pen",zh:"笔",pron:"pen"},{en:"Phone",zh:"电话",pron:"fohn"},{en:"Bag",zh:"包",pron:"bag"},{en:"Clock",zh:"时钟",pron:"klok"},{en:"Key",zh:"钥匙",pron:"kee"},{en:"Bed",zh:"床",pron:"bed"},{en:"Cup",zh:"杯子",pron:"kup"}]},weather:{name:"🌤 天气",group:"life",words:[{en:"Sunny",zh:"晴天",pron:"SUN-ee"},{en:"Rainy",zh:"下雨",pron:"RAY-nee"},{en:"Cloudy",zh:"多云",pron:"KLOU-dee"},{en:"Windy",zh:"有风",pron:"WIN-dee"},{en:"Hot",zh:"热",pron:"hot"},{en:"Cold",zh:"冷",pron:"kold"},{en:"Snow",zh:"雪",pron:"snoh"},{en:"Rain",zh:"雨",pron:"rayn"},{en:"Wind",zh:"风",pron:"wind"},{en:"Fog",zh:"雾",pron:"fog"}]}};
+
+
+// ==================== APP STATE ====================
+var STORAGE_KEY = "englearn_v2";
+var CUSTOM_STORAGE_KEY = "englearn_custom_v2";
+var currentCategory = "greetings";
+var currentMode = "flashcard";
+var currentIndex = 0;
+var isFlipped = false;
+var learnedWords = {};
+var quizWord = null;
+var quizAnswered = false;
+var spellWords = [];
+var spellIndex = 0;
+var spellCorrect = 0;
+var spellWrong = 0;
+var examWords = [];
+var examIndex = 0;
+var examCorrect = 0;
+var examWrongWords = [];
+var examWaitingConfirm = false;
+var customVocabs = [];
+
+function loadProgress() {
+  try { var d = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (d && d.learnedWords) learnedWords = d.learnedWords; } catch(e) {}
+}
+function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify({ learnedWords: learnedWords })); }
+function getWords() { return categories[currentCategory].words; }
+function isLearned(word) { return learnedWords[currentCategory + "::" + word.en] === true; }
+function updateProgress() {
+  var words = getWords();
+  var total = words.length;
+  var learned = 0;
+  words.forEach(function(w) { if (isLearned(w)) learned++; });
+  var pct = total > 0 ? Math.round(learned / total * 100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("statLearned").textContent = "已掌握: " + learned;
+  document.getElementById("statTotal").textContent = "总词汇: " + total;
+  document.getElementById("statPercent").textContent = pct + "%";
+}
+
+function renderTabs() {
+  var container = document.getElementById("categoryTabs");
+  container.innerHTML = "";
+  var lastGroup = "";
+  var keys = Object.keys(categories);
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    var cat = categories[key];
+    if (cat.group !== lastGroup && lastGroup !== "") {
+      var sep = document.createElement("div");
+      sep.className = "tab-sep";
+      container.appendChild(sep);
+    }
+    lastGroup = cat.group;
+    var btn = document.createElement("button");
+    var cls = "tb" + (key === currentCategory ? " active" : "") + (cat.group === "computer" ? " cp" : "") + (cat.custom ? " custom" : "");
+    btn.className = cls;
+    btn.textContent = cat.name;
+    btn.onclick = (function(k) { return function() { switchCategory(k); }; })(key);
+    container.appendChild(btn);
+    if (cat.custom) {
+      var delBtn = document.createElement("span");
+      delBtn.className = "cdel";
+      delBtn.textContent = "×";
+      delBtn.title = "删除此分类";
+      delBtn.onclick = (function(idx) { return function(e) { e.stopPropagation(); if (confirm("确定要删除此自定义分类吗？")) deleteCustomVocab(idx); }; })(cat.customIndex);
+      btn.appendChild(delBtn);
+    }
+  }
+  var uploadTab = document.createElement("button");
+  uploadTab.className = "tb upload";
+  uploadTab.textContent = "📂 上传词汇";
+  uploadTab.onclick = function() { toggleUpload(); };
+  container.appendChild(uploadTab);
+}
+
+function renderFlashcard() {
+  var words = getWords();
+  if (!words.length) { document.getElementById("fcEn").textContent = "暂无词汇"; return; }
+  var w = words[currentIndex];
+  document.getElementById("fcEn").textContent = w.en;
+  document.getElementById("fcZh").textContent = w.zh;
+  document.getElementById("fcPron").textContent = w.pron ? "/" + w.pron + "/" : "";
+  if (isFlipped) {
+    document.getElementById("fcZh").style.display = "";
+    document.getElementById("fcPron").style.display = w.pron ? "" : "none";
+  } else {
+    document.getElementById("fcZh").style.display = "none";
+    document.getElementById("fcPron").style.display = "none";
+  }
+  document.getElementById("fcCounter").textContent = (currentIndex + 1) + " / " + words.length;
+  updateProgress();
+}
+function flipCard() { isFlipped = !isFlipped; renderFlashcard(); }
+function prevCard() { var w = getWords(); if (!w.length) return; currentIndex = (currentIndex - 1 + w.length) % w.length; isFlipped = false; renderFlashcard(); }
+function nextCard() { var w = getWords(); if (!w.length) return; currentIndex = (currentIndex + 1) % w.length; isFlipped = false; renderFlashcard(); }
+function speakWord() { var words = getWords(); if (words.length) speak(words[currentIndex].en); }
+function markWord(type) {
+  var words = getWords(); if (!words.length) return;
+  var word = words[currentIndex];
+  if (type === "know") { learnedWords[currentCategory + "::" + word.en] = true; showToast("👍 已掌握: " + word.en); }
+  else { learnedWords[currentCategory + "::" + word.en] = false; showToast("🔄 标记为待复习"); }
+  saveProgress(); updateProgress(); renderFlashcard();
+}
+
+function renderQuiz() {
+  var words = getWords(); if (!words.length) return;
+  quizWord = words[Math.floor(Math.random() * words.length)];
+  quizAnswered = false;
+  document.getElementById("qzText").textContent = quizWord.zh;
+  document.getElementById("qzHint").textContent = quizWord.pron ? "/" + quizWord.pron + "/" : "";
+  var options = [quizWord];
+  while (options.length < 4) {
+    var r = words[Math.floor(Math.random() * words.length)];
+    if (options.indexOf(r) === -1) options.push(r);
+  }
+  for (var i = options.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = options[i]; options[i] = options[j]; options[j] = tmp; }
+  var container = document.getElementById("qzOptions");
+  container.innerHTML = "";
+  options.forEach(function(o) {
+    var btn = document.createElement("button");
+    btn.className = "qop";
+    btn.textContent = o.en;
+    btn.onclick = function() { answerQuiz(o); };
+    container.appendChild(btn);
+  });
+  document.getElementById("qzResult").textContent = "";
+}
+function answerQuiz(selected) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  var opts = document.querySelectorAll(".qop");
+  opts.forEach(function(btn) {
+    if (btn.textContent === quizWord.en) btn.classList.add("correct");
+    if (btn.textContent === selected.en && selected.en !== quizWord.en) btn.classList.add("wrong");
+  });
+  if (selected.en === quizWord.en) {
+    document.getElementById("qzResult").textContent = "✅ 正确！ " + quizWord.en;
+    learnedWords[currentCategory + "::" + quizWord.en] = true;
+    saveProgress(); updateProgress(); speak(quizWord.en);
+  } else {
+    document.getElementById("qzResult").textContent = "❌ 答案是: " + quizWord.en;
+  }
+  setTimeout(renderQuiz, 1500);
+}
+
+function initSpell() {
+  spellWords = getWords().slice();
+  for (var i = spellWords.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = spellWords[i]; spellWords[i] = spellWords[j]; spellWords[j] = tmp; }
+  spellIndex = 0; spellCorrect = 0; spellWrong = 0;
+  renderSpell();
+}
+function renderSpell() {
+  if (spellIndex >= spellWords.length) { document.getElementById("spZh").textContent = "🎉 全部完成！"; document.getElementById("spPron").textContent = ""; document.getElementById("spellInput").style.display = "none"; return; }
+  var w = spellWords[spellIndex];
+  document.getElementById("spZh").textContent = w.zh;
+  document.getElementById("spPron").textContent = w.pron ? "/" + w.pron + "/" : "";
+  document.getElementById("spCorrect").textContent = spellCorrect;
+  document.getElementById("spWrong").textContent = spellWrong;
+  document.getElementById("spRemain").textContent = spellWords.length - spellIndex;
+  document.getElementById("spellInput").value = "";
+  document.getElementById("spFeedback").textContent = "";
+  document.getElementById("spellInput").focus();
+}
+function checkSpell() {
+  var input = document.getElementById("spellInput").value.trim();
+  if (!input) return;
+  var word = spellWords[spellIndex];
+  if (input.toLowerCase() === word.en.toLowerCase()) {
+    spellCorrect++;
+    document.getElementById("spFeedback").textContent = "✅ 正确！";
+    learnedWords[currentCategory + "::" + word.en] = true;
+    saveProgress(); updateProgress(); speak(word.en);
+  } else {
+    spellWrong++;
+    document.getElementById("spFeedback").textContent = "❌ 答案是: " + word.en;
+  }
+  spellIndex++;
+  setTimeout(renderSpell, 1200);
+}
+
+function renderExamSetup() {
+  var container = document.getElementById("examCatSelect");
+  container.innerHTML = "";
+  var keys = Object.keys(categories);
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    var cat = categories[key];
+    var chip = document.createElement("button");
+    chip.className = "ec sel";
+    chip.textContent = cat.name;
+    chip.dataset.cat = key;
+    chip.onclick = function() { this.classList.toggle("sel"); };
+    container.appendChild(chip);
+  }
+  document.getElementById("examActive").style.display = "none";
+  document.getElementById("examResult").style.display = "none";
+  document.getElementById("examSetup").style.display = "";
+}
+function startExam() {
+  var selected = [];
+  document.querySelectorAll(".ec.sel").forEach(function(c) { selected.push(c.dataset.cat); });
+  if (selected.length === 0) { showToast("请至少选择一个分类"); return; }
+  examWords = [];
+  selected.forEach(function(catKey) {
+    categories[catKey].words.forEach(function(w) {
+      examWords.push({ en: w.en, zh: w.zh, pron: w.pron, category: categories[catKey].name });
+    });
+  });
+  for (var i = examWords.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = examWords[i]; examWords[i] = examWords[j]; examWords[j] = tmp; }
+  examIndex = 0; examCorrect = 0; examWrongWords = []; examWaitingConfirm = false;
+  document.getElementById("examSetup").style.display = "none";
+  document.getElementById("examActive").style.display = "";
+  renderExamQuestion();
+}
+function renderExamQuestion() {
+  if (examIndex >= examWords.length) { showExamResult(); return; }
+  var w = examWords[examIndex];
+  document.getElementById("examProgress").textContent = (examIndex + 1) + " / " + examWords.length;
+  document.getElementById("examQz").textContent = w.zh + (w.pron ? " /" + w.pron + "/" : "");
+  document.getElementById("examInput").value = "";
+  document.getElementById("examFeedback").textContent = "";
+  document.getElementById("examInput").focus();
+}
+function checkExam() {
+  var input = document.getElementById("examInput").value.trim();
+  if (!input) return;
+  var w = examWords[examIndex];
+  if (input.toLowerCase() === w.en.toLowerCase()) {
+    examCorrect++;
+    document.getElementById("examFeedback").textContent = "✅ 正确！";
+    speak(w.en);
+  } else {
+    examWrongWords.push(w);
+    document.getElementById("examFeedback").textContent = "❌ 答案是: " + w.en;
+  }
+  examIndex++;
+  examWaitingConfirm = true;
+  document.getElementById("examInput").value = "";
+  document.getElementById("examInput").disabled = true;
+}
+function showExamResult() {
+  document.getElementById("examActive").style.display = "none";
+  var resultDiv = document.getElementById("examResult");
+  var total = examWords.length;
+  var score = Math.round(examCorrect / total * 100);
+  var emoji = score >= 90 ? "🏆" : score >= 70 ? "👍" : score >= 50 ? "📚" : "💪";
+  var html = "<h2>" + emoji + "</h2>";
+  html += "<div class='esc'>" + score + "分</div>";
+  html += "<div class='ed'>正确 " + examCorrect + " / " + total + " 题</div>";
+  if (examWrongWords.length > 0) {
+    html += "<div class='ww'><strong>📖 需要复习的单词：</strong>";
+    examWrongWords.forEach(function(w) { html += "<div class='wwi'><span>" + w.en + "</span><span>" + w.zh + "</span></div>"; });
+    html += "</div>";
+  }
+  html += "<button class='erb' onclick='renderExamSetup()'>🔄 再来一次</button>";
+  resultDiv.innerHTML = html;
+  resultDiv.style.display = "";
+  updateProgress();
+}
+
+function renderVocabList() {
+  var words = getWords();
+  var container = document.getElementById("vocabList");
+  container.innerHTML = "";
+  words.forEach(function(w, i) {
+    var div = document.createElement("div");
+    div.className = "vi";
+    div.innerHTML = "<div><span style='color:#b2bec3;margin-right:8px'>" + (i + 1) + ".</span><span class='en'>" + w.en + "</span>" +
+      (w.pron ? "<span style='color:#4ecdc4;font-size:0.75rem;margin-left:6px'>/" + w.pron + "/</span>" : "") +
+      "</div><div><span class='zh'>" + w.zh + "</span><span class='si2'>" + (isLearned(w) ? "✅" : "📖") + "</span></div>";
+    div.onclick = function() { speak(w.en); };
+    container.appendChild(div);
+  });
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll(".mb").forEach(function(b) { b.classList.remove("active"); });
+  document.querySelector('.mb[data-mode="' + mode + '"]').classList.add("active");
+  document.getElementById("flashcardArea").style.display = mode === "flashcard" ? "" : "none";
+  document.getElementById("quizArea").style.display = mode === "quiz" ? "block" : "none";
+  document.getElementById("spellArea").style.display = mode === "spell" ? "block" : "none";
+  document.getElementById("examArea").style.display = mode === "exam" ? "block" : "none";
+  document.getElementById("vocabList").style.display = mode === "list" ? "block" : "none";
+  if (mode === "flashcard") renderFlashcard();
+  else if (mode === "quiz") renderQuiz();
+  else if (mode === "spell") initSpell();
+  else if (mode === "exam") renderExamSetup();
+  else renderVocabList();
+}
+function switchCategory(key) {
+  currentCategory = key; currentIndex = 0; isFlipped = false;
+  renderTabs(); updateProgress();
+  if (currentMode === "flashcard") renderFlashcard();
+  else if (currentMode === "quiz") renderQuiz();
+  else if (currentMode === "spell") initSpell();
+  else if (currentMode === "list") renderVocabList();
+}
+
+function loadCustomVocabs() {
+  try { var d = JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY)); if (Array.isArray(d)) customVocabs = d; } catch(e) {}
+  mergeCustomCategories();
+}
+function saveCustomVocabs() { localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customVocabs)); }
+function mergeCustomCategories() {
+  customVocabs.forEach(function(cv, i) {
+    categories["__custom__" + i] = { name: "📝 " + cv.name, group: "custom", words: cv.words, custom: true, customIndex: i };
+  });
+}
+function toggleUpload() {
+  var existing = document.getElementById("uploadOverlay");
+  if (existing) { existing.remove(); return; }
+  var overlay = document.createElement("div");
+  overlay.className = "up-overlay show";
+  overlay.id = "uploadOverlay";
+  overlay.onclick = function(e) { if (e.target === overlay) toggleUpload(); };
+  overlay.innerHTML = '<div class="up-modal">' +
+    '<div class="up-head"><span class="up-title">📂 上传自定义词汇表</span><button class="up-close" onclick="toggleUpload()">✕</button></div>' +
+    '<div class="up-field"><label>📝 分类名称（可选）</label><input type="text" id="customCatName" placeholder="例：我的单词本"></div>' +
+    '<div class="up-filerow"><div class="up-filewrap" id="fileWrap" onclick="document.getElementById(\'uploadFile\').click()">' +
+    '<input type="file" id="uploadFile" accept=".csv,.json,.txt" onchange="previewFileName()" onclick="event.stopPropagation()">' +
+    '<span class="up-filetext">📎 选择 CSV 或 JSON 文件</span></div>' +
+    '<button class="up-submit" onclick="uploadVocab()">上传</button></div>' +
+    '<div class="up-fmt">支持 CSV（英语,中文,音标）或 JSON 格式</div>' +
+    '<div class="up-msg" id="uploadMsg"></div></div>';
+  document.body.appendChild(overlay);
+}
+function previewFileName() {
+  var f = document.getElementById("uploadFile").files[0];
+  var wrap = document.getElementById("fileWrap");
+  var text = document.getElementById("uploadFile").nextElementSibling;
+  if (f) { text.textContent = "📄 " + f.name; wrap.classList.add("has-file"); }
+  else { text.textContent = "📎 选择 CSV 或 JSON 文件"; wrap.classList.remove("has-file"); }
+}
+function uploadVocab() {
+  var fileInput = document.getElementById("uploadFile");
+  var msgEl = document.getElementById("uploadMsg");
+  if (!fileInput.files.length) { msgEl.textContent = "请先选择文件"; msgEl.className = "up-msg err"; return; }
+  var file = fileInput.files[0];
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var buf = new Uint8Array(e.target.result);
+    if (buf[0] === 0x50 && buf[1] === 0x4B) { msgEl.textContent = "❌ 检测到 Office 文档格式（.docx/.xlsx），请导出为纯文本 CSV 后重试"; msgEl.className = "up-msg err"; return; }
+    var text;
+    try {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(buf);
+    } catch(ex) {
+      text = new TextDecoder("gbk").decode(buf);
+    }
+    var hasGarbled = /[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(text) || (text.indexOf("�") >= 0 && text.match(/[\u4e00-\u9fff]/));
+    if (hasGarbled) text = new TextDecoder("gbk").decode(buf);
+    var words = [];
+    if (file.name.toLowerCase().endsWith(".json")) { words = parseJSON(text); }
+    else { words = parseCSV(text); }
+    if (!words || words.length === 0) { msgEl.textContent = "❌ 未能解析到有效词汇，请检查文件格式"; msgEl.className = "up-msg err"; return; }
+    var catName = document.getElementById("customCatName").value.trim() || ("自定义词汇 " + (customVocabs.length + 1));
+    customVocabs.push({ name: catName, words: words });
+    saveCustomVocabs();
+    var key = "__custom__" + (customVocabs.length - 1);
+    categories[key] = { name: "📝 " + catName, group: "custom", words: words, custom: true, customIndex: customVocabs.length - 1 };
+    msgEl.textContent = "✅ 成功导入 " + words.length + " 个词汇！分类：" + catName; msgEl.className = "up-msg ok";
+    currentCategory = key; currentIndex = 0; isFlipped = false;
+    renderTabs(); updateProgress(); switchMode(currentMode);
+  };
+  reader.readAsArrayBuffer(file);
+}
+function parseCSV(text) {
+  var lines = text.split(/\r?\n/).filter(function(l) { return l.trim(); });
+  var words = [];
+  for (var i = 0; i < lines.length; i++) {
+    var parts = lines[i].split(",");
+    if (parts.length >= 2) {
+      var en = parts[0].trim();
+      var zh = parts[1].trim();
+      if (en && zh) { words.push({ en: en, zh: zh, pron: (parts[2] || "").trim() || undefined }); }
+    }
+  }
+  return words;
+}
+function parseJSON(text) {
+  try {
+    var arr = JSON.parse(text);
+    if (!Array.isArray(arr)) return null;
+    return arr.filter(function(w) { return w.en && w.zh; }).map(function(w) { return { en: w.en, zh: w.zh, pron: w.pron || undefined }; });
+  } catch(e) { return null; }
+}
+function deleteCustomVocab(customIndex) {
+  var key = "__custom__" + customIndex;
+  delete categories[key];
+  customVocabs.splice(customIndex, 1);
+  var remaining = [];
+  Object.keys(categories).forEach(function(k) {
+    if (categories[k].custom && categories[k].customIndex > customIndex) {
+      remaining.push({ oldKey: k, ci: categories[k].customIndex });
+    }
+  });
+  remaining.forEach(function(r) {
+    var cat = categories[r.oldKey];
+    delete categories[r.oldKey];
+    var newIdx = r.ci - 1;
+    cat.customIndex = newIdx;
+    categories["__custom__" + newIdx] = cat;
+  });
+  saveCustomVocabs();
+  var keys = Object.keys(categories);
+  if (currentCategory === key || !categories[currentCategory]) { currentCategory = keys.length > 0 ? keys[0] : "greetings"; }
+  currentIndex = 0; isFlipped = false;
+  renderTabs(); updateProgress(); switchMode(currentMode);
+}
+
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  var synth = window.speechSynthesis;
+  synth.cancel();
+  if (synth.paused) { synth.resume(); }
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.85; u.volume = 1;
+  setTimeout(function() { synth.speak(u); }, 10);
+}
+
+var toastTimer;
+function showToast(msg) {
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2000);
+}
+
+function init() {
+// WeChat pull-refresh prevention
+document.body.addEventListener('touchmove',function(e){if(e.target===document.body||e.target===document.documentElement){e.preventDefault();}},{passive:false});
+  loadCustomVocabs(); loadProgress(); renderTabs(); updateProgress(); switchMode("flashcard");
+  document.querySelectorAll(".mb").forEach(function(btn) {
+    btn.addEventListener("click", function() { switchMode(btn.dataset.mode); });
+  });
+  document.addEventListener("keydown", function(e) {
+    if (currentMode === "flashcard") {
+      if (e.key === "ArrowLeft") prevCard();
+      else if (e.key === "ArrowRight") nextCard();
+      else if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); flipCard(); }
+      else if (e.key === "ArrowUp") speakWord();
+    }
+    if ((currentMode === "spell" || currentMode === "exam") && e.key === "Enter") {
+      e.preventDefault();
+      if (currentMode === "spell") checkSpell();
+      else if (examWaitingConfirm) { examWaitingConfirm = false; document.getElementById("examInput").disabled = false; renderExamQuestion(); }
+      else checkExam();
+    }
+  });
+  document.getElementById("spellInput").addEventListener("keydown", function(e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); checkSpell(); } });
+  document.getElementById("examInput").addEventListener("keydown", function(e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (examWaitingConfirm) { examWaitingConfirm = false; document.getElementById("examInput").disabled = false; renderExamQuestion(); } else { checkExam(); } } });
+  setTimeout(function() { showToast("👋 欢迎！5种学习模式等你探索"); }, 500);
+}
+init();
+</script>
+</body>
+</html>
